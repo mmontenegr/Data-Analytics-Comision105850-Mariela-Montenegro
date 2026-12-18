@@ -91,7 +91,4 @@ GROUP BY canal;
 canal	       total_canal
 Online	       3714.00
 Presencial	2730.00
-
 */
-
--- Hallazgos: El total de ventas hechas en forma Online ($3.714) representan el 57.6% del total. Las ventas en forma presencial suman un total de $2.730.
