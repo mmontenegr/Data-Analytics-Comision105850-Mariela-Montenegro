@@ -31,6 +31,19 @@ INNER JOIN Categorias ca
 ON  p.id_categoria = ca.id_categoria;
 
 -- Hallazgos: se listan todos las ventas registradas con información adicional de nombre del cliente, nombre, costo y categoria del producto, y region, zona y pais del territorio donde se realizaron cada venta
+/*
+id_venta	fecha_venta	id_cliente	nombre	id_producto	nombre_producto	costo	id_categoria	nombre_categoria	descripcion_categoria	precio_unitario	cantidad	total_venta	canal	region	zona	pais
+1	2024-03-05 00:00:00.000	1	María López	1	Laptop Pro 15	15.00	1	Computación	Laptops, PCs y monitores	1200.00	2	2400.00	Online	Norte	NOA	Argentina
+2	2024-03-06 00:00:00.000	2	Carlos Ruiz	2	Mouse Inalámbrico	80.00	2	Accesorios	Periféricos y complementos	28.00	5	140.00	Online	Oeste	Cuyo	Argentina
+3	2024-03-07 00:00:00.000	3	Ana Gómez	3	Monitor 4K 27	12.00	1	Computación	Laptops, PCs y monitores	450.00	1	450.00	Online	Centro	AMBA	Argentina
+4	2024-03-08 00:00:00.000	1	María López	4	Auriculares BT Pro	35.00	3	Audio	Auriculares y parlantes	120.00	2	240.00	Tienda	Centro	Pampeana	Argentina
+5	2024-03-10 00:00:00.000	4	Pedro Sanz	5	SSD Externo 1TB	18.00	4	Almacenamiento	Discos y memorias	130.00	3	390.00	Corporativo	Oeste	Cuyo	Argentina
+6	2024-03-11 00:00:00.000	2	Carlos Ruiz	6	Teclado Mecánico	40.00	2	Accesorios	Periféricos y complementos	95.00	4	380.00	Online	Sur	atagonia Norte	Argentina
+7	2024-03-12 00:00:00.000	5	Laura Torres	1	Laptop Pro 15	15.00	1	Computación	Laptops, PCs y monitores	1200.00	1	1200.00	Tienda	Oeste	Cuyo	Argentina
+8	2024-03-13 00:00:00.000	3	Ana Gómez	2	Mouse Inalámbrico	80.00	2	Accesorios	Periféricos y complementos	28.00	8	224.00	Online	Centro	Centro	Argentina
+9	2024-03-14 00:00:00.000	4	Pedro Sanz	4	Auriculares BT Pro	35.00	3	Audio	Auriculares y parlantes	120.00	1	120.00	Online	Sur	Patagonia Sur	Argentina
+10	2024-03-15 00:00:00.000	5	Laura Torres	3	Monitor 4K 27	12.00	1	Computación	Laptops, PCs y monitores	450.00	2	900.00	Tienda	Oeste	Cuyo	Argentina
+*/
 
 --------------------------------------------------------
 -- Consulta 2 — Clientes sin ventas (LEFT JOIN) 
@@ -72,5 +85,13 @@ FROM (
     FROM ventas WHERE canal IN ('Tienda', 'Corporativo')
 ) AS consolidado
 GROUP BY canal;
+
+-- Hallazgos: El total de ventas hechas en forma Online ($3.714) representan el 57.6% del total. Las ventas en forma presencial suman un total de $2.730.
+/*
+canal	       total_canal
+Online	       3714.00
+Presencial	2730.00
+
+*/
 
 -- Hallazgos: El total de ventas hechas en forma Online ($3.714) representan el 57.6% del total. Las ventas en forma presencial suman un total de $2.730.
