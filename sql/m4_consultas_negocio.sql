@@ -15,7 +15,7 @@ select MONTH(fecha_venta) mes,
        sum(cantidad * precio_unitario) total_facturado, 
        count(*) cantidad_pedidos,  
        avg(cantidad * precio_unitario) ticket_promedio
-from ventas 
+from dbo.Ventas 
 group by MONTH(fecha_venta), FORMAT(fecha_venta, 'MM/yyyy');
 
 -------------------------------------------------------------------------------------------------------------------------------
@@ -24,7 +24,7 @@ group by MONTH(fecha_venta), FORMAT(fecha_venta, 'MM/yyyy');
 -------------------------------------------------------------------------------------------------------------------------------
 
  select top 5 id_producto, sum(cantidad) unidades_vendidas, sum(cantidad * precio_unitario) total_facturado
- from ventas
+ from dbo.Ventas
  group by id_producto
  order by 3 desc;
 
@@ -34,7 +34,7 @@ group by MONTH(fecha_venta), FORMAT(fecha_venta, 'MM/yyyy');
 ---------------------------------------------------------------------------------------------------------------------------------
 
 select id_cliente, COUNT(*) cantidad_pedidos, sum(cantidad * precio_unitario) total_gastado, sum(cantidad) unidades_vendidas
-from ventas
+from dbo.Ventas
 group by id_cliente
 having COUNT(*) > 1
 order by 3 desc;
@@ -46,11 +46,11 @@ order by 3 desc;
 --              Resolverlo con WITH y una subconsulta, como en el ejemplo de meses de la unidad "Ordenar, resumir y agrupar resultados".
 ---------------------------------------------------------------------------------------------------------------------------------
 
-with productos as (
+with productos AS (
    select id_producto, 
           avg(precio_unitario * cantidad) promedio_facturado, 
           sum(precio_unitario * cantidad) total_facturado
-   from ventas
+   from dbo.Ventas
    group by id_producto)
 select id_producto, 
        promedio_facturado,

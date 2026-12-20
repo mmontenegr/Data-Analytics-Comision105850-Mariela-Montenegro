@@ -1,13 +1,9 @@
--------------------------------------------------------
---  Cruzando tablas para enriquecer el análisis
---------------------------------------------------------
-
 --------------------------------------------------------
 -- Proyecto: Base Ventas_Tech_DB
 -- Archivo: m5_consultas_joins.sql
 -- Pre-requisitos:
---    - ventas_tech_db 1.1.sql
---    - m4_consultas_negocio.sql
+--    - ventas_tech_db.sql (Creacion de la base y carga de datos iniciales)
+--    - m4_consultas_negocio.sql (consultas de negocio)
 
 USE Ventas_Tech_DB;
 GO
@@ -20,14 +16,14 @@ SELECT v.id_venta, v.fecha_venta, c.id_cliente, c.nombre,
        p.id_producto, p.nombre_producto, p.costo,  p.id_categoria, ca.nombre_categoria, ca.descripcion descripcion_categoria,
        v.precio_unitario, v.cantidad, v.cantidad * v.precio_unitario total_venta, 
        v.canal, t.region, t.zona, t.pais
-FROM Ventas v 
-INNER JOIN Clientes AS c
-ON v.id_cliente = c.id_cliente
-INNER JOIN Productos AS p 
+FROM dbo.Ventas v 
+INNER JOIN Clientes c
+ON v.id_cliEnte = c.id_cliente
+INNER JOIN dbo.Productos AS p 
 ON v.id_producto = p.id_producto
-INNER JOIN Territorios AS t
+INNER JOIN dbo.Territorios t
 ON v.id_territorio = t.id_territorio
-INNER JOIN Categorias AS ca
+INNER JOIN dbo.Categorias ca
 ON  p.id_categoria = ca.id_categoria;
 
 -- Hallazgos: se listan todos las ventas registradas con información adicional de nombre del cliente, nombre, costo y categoria del producto, y region, zona y pais del territorio donde se realizaron cada venta
@@ -50,12 +46,34 @@ id_venta	fecha_venta	id_cliente	nombre	id_producto	nombre_producto	costo	id_cate
 -- Propósito: Detectar aquellos clientes que no realizaron ninguna venta
 --------------------------------------------------------
 SELECT nombre, email, fecha_registro
-FROM Clientes AS c
-LEFT JOIN Ventas AS v
+FROM dbo.Clientes AS c
+LEFT JOIN dbo.Ventas AS v
 ON c.id_cliente = v.id_cliente
 WHERE v.id_cliente IS NULL;
 
 -- Hallazgos: todos los clientes registrados hicieron alguna compra. La consulta no muestra registros
+
+
+-- Se agregan 2 nuevos clientes para volver a correr la consulta y determinar si aparecen los nuevos clientes que no realizaron ningun compra
+INSERT INTO dbo.Clientes (id_cliente, nombre, email, ciudad, fecha_registro) VALUES
+  (6, 'Julián Ortiz', 'julian@mail.com', 'Salta',   '2024-03-20'),
+  (7, 'Sofía Paz',    'sofia@mail.com',  'Neuquén', '2024-03-22');
+GO
+
+SELECT nombre, email, fecha_registro
+FROM dbo.Clientes c
+LEFT JOIN dbo.Ventas v
+ON c.id_cliente = v.id_cliente
+WHERE v.id_cliente IS NULL;
+
+-- Hallazgos: se muestran los 2 nuevos clientes que no realizaron ningun compra.
+/*
+
+nombre	        email	          fecha_registro
+Julián Ortiz	julian@mail.com	  2024-03-20 00:00:00.000
+Sofía Paz	    sofia@mail.com	  2024-03-22 00:00:00.000
+
+*/
 
 --------------------------------------------------------
 -- Consulta 3 — Productos sin ventas (LEFT JOIN)
@@ -63,14 +81,34 @@ WHERE v.id_cliente IS NULL;
 --------------------------------------------------------
 
 SELECT p.nombre_producto, p.id_categoria, c.nombre_categoria, p.precio
-FROM Productos AS p
-INNER JOIN Categorias AS c
+FROM dbo.Productos AS p
+INNER JOIN dbo.Categorias AS c
     ON p.id_categoria = c.id_categoria
-LEFT JOIN Ventas AS v
+LEFT JOIN dbo.Ventas AS v
     ON p.id_producto = v.id_producto
 WHERE v.id_producto IS NULL;
 
 -- Hallazgos: Todos los productos fueron comprados en el período informado. La consulta no muestra registros
+
+
+-- Se inserta un nuevo producto para comprobar que la consulta traiga el producto que aún ha sido comprado
+INSERT INTO dbo.Productos (id_producto, nombre_producto, id_categoria, precio, costo) VALUES
+  (7, 'Webcam HD', 2, 65.00, 25000);
+GO
+
+SELECT p.nombre_producto, p.id_categoria, c.nombre_categoria, p.precio
+FROM dbo.Productos AS p
+INNER JOIN dbo.Categorias AS c
+    ON p.id_categoria = c.id_categoria
+LEFT JOIN dbo.Ventas AS v
+    ON p.id_producto = v.id_producto
+WHERE v.id_producto IS NULL;
+
+-- Hallazgos: se muestra el nuevo producto que no fue comprado.
+/*
+nombre_producto	id_categoria	nombre_categoria	precio
+Webcam HD	    2	            Accesorios	        65.00
+*/
 
 --------------------------------------------------------
 --Consulta 4 — Consolidado por canal (UNION ALL)
@@ -79,10 +117,12 @@ WHERE v.id_producto IS NULL;
 SELECT canal, SUM(total) AS total_canal
 FROM (
     SELECT fecha_venta, cantidad * precio_unitario AS total, 'Online' AS canal
-    FROM ventas WHERE canal = 'Online'
+    FROM dbo.Ventas 
+    WHERE canal = 'Online'
     UNION ALL
     SELECT fecha_venta, cantidad * precio_unitario AS total, 'Presencial' AS canal
-    FROM ventas WHERE canal IN ('Tienda', 'Corporativo')
+    FROM dbo.Ventas 
+    WHERE canal IN ('Tienda', 'Corporativo')
 ) AS consolidado
 GROUP BY canal;
 
@@ -90,5 +130,5 @@ GROUP BY canal;
 /*
 canal	       total_canal
 Online	       3714.00
-Presencial	2730.00
+Presencial	   2730.00
 */
