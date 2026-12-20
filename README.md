@@ -89,7 +89,7 @@ cd Data-Analytics-Comision105850-Mariela-Montenegro
 - Segmento de clientes más rentable
 
 
-## Tablero PowerBi
+## 📊 Tablero Power BI
 
 - Desde la carpeta `powerbi/` se puede descargar el archivo "Mariela_Montenegro_Checkpoint2.pbix" para ver los datos cargados desde el archivo Excel, el modelo de datos y un primer informe creado para el análisis de la gerencia.
 
