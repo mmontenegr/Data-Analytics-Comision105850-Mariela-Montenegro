@@ -82,14 +82,14 @@ cd Data-Analytics-Comision105850-Mariela-Montenegro
    - m5_consultas_joins.sql
 
 
-## 📊 Resultados y análisis
+## 📊 Resultados y análisis mediante consultas:
 
 - Top 5 productos por ingresos
 - Mes con mayor facturación
 - Segmento de clientes más rentable
 
 
-## 🚀 Próximos pasos
+## Tablero PowerBi
 
 - Desde la carpeta `powerbi/` se puede descargar el archivo "Mariela_Montenegro_Checkpoint2.pbix" para ver los datos cargados desde el archivo Excel, el modelo de datos y un primer informe creado para el análisis de la gerencia.
 
