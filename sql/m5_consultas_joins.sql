@@ -17,13 +17,13 @@ SELECT v.id_venta, v.fecha_venta, c.id_cliente, c.nombre,
        v.precio_unitario, v.cantidad, v.cantidad * v.precio_unitario total_venta, 
        v.canal, t.region, t.zona, t.pais
 FROM dbo.Ventas v 
-INNER JOIN Clientes c
+LEFT JOIN Clientes c
 ON v.id_cliEnte = c.id_cliente
-INNER JOIN dbo.Productos AS p 
+LEFT JOIN dbo.Productos AS p 
 ON v.id_producto = p.id_producto
-INNER JOIN dbo.Territorios t
+LEFT JOIN dbo.Territorios t
 ON v.id_territorio = t.id_territorio
-INNER JOIN dbo.Categorias ca
+LEFT JOIN dbo.Categorias ca
 ON  p.id_categoria = ca.id_categoria;
 
 -- Hallazgos: se listan todos las ventas registradas con información adicional de nombre del cliente, nombre, costo y categoria del producto, y region, zona y pais del territorio donde se realizaron cada venta
@@ -132,3 +132,4 @@ canal	       total_canal
 Online	       3714.00
 Presencial	   2730.00
 */
+
